@@ -35,10 +35,15 @@
 
   var isHttps = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
 
+  // Poster hanya path relatif aman (bukan URL eksternal atau javascript:).
+  var posterAman = function (ev) {
+    return typeof ev.poster_url === 'string' && !!ev.poster_url && !/^(https?:|\/\/|javascript:)/i.test(ev.poster_url);
+  };
+
   var buatKartu = function (ev, now, opsi) {
     var st = statusEvent(ev, now);
     var kartu = el('article', 'ev-card');
-    if (typeof ev.poster_url === 'string' && ev.poster_url && !/^(https?:|\/\/|javascript:)/i.test(ev.poster_url)) {
+    if (posterAman(ev)) {
       var img = el('img', 'ev-poster');
       img.src = ev.poster_url; img.alt = ev.judul; img.loading = 'lazy';
       kartu.appendChild(img);
@@ -74,12 +79,57 @@
     }
     if (ev.lokasi) kartu.appendChild(el('p', 'ev-lokasi', ev.lokasi));
     if (opsi.tampilDeskripsi && ev.deskripsi) kartu.appendChild(el('p', 'ev-desk', ev.deskripsi));
-    if (isHttps(ev.tautan)) {
-      var t = el('a', 'ev-link', 'Buka tautan event');
-      t.href = ev.tautan; t.target = '_blank'; t.rel = 'noopener noreferrer';
-      kartu.appendChild(t);
-    }
+    var detail = el('button', 'ev-detail', 'Lihat detail');
+    detail.type = 'button';
+    detail.addEventListener('click', function () { bukaDetail(ev); });
+    kartu.appendChild(detail);
     return kartu;
+  };
+
+  // Popup detail. Tombol tautan event hanya muncul di dalam popup, dan hanya bila tautan https.
+  var bukaDetail = function (ev) {
+    var pemicu = document.activeElement;
+    var lapis = el('div', 'ev-lapis');
+    var dialog = el('div', 'ev-dialog');
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-label', ev.judul);
+    var tutup = el('button', 'ev-tutup', 'Tutup');
+    tutup.type = 'button';
+    dialog.appendChild(tutup);
+    if (posterAman(ev)) {
+      var img = el('img', 'ev-poster');
+      img.src = ev.poster_url; img.alt = ev.judul;
+      dialog.appendChild(img);
+    }
+    var st = statusEvent(ev, Date.now());
+    var atas = el('div', 'ev-meta');
+    atas.appendChild(el('span', 'ev-badge ' + st.cls, st.label));
+    atas.appendChild(el('span', '', fmtTanggal(ev.tanggal_mulai)));
+    dialog.appendChild(atas);
+    dialog.appendChild(el('h3', '', ev.judul));
+    if (ev.forums) dialog.appendChild(el('p', 'ev-forum', ev.forums.nama));
+    if (ev.lokasi) dialog.appendChild(el('p', 'ev-lokasi', ev.lokasi));
+    if (ev.deskripsi) dialog.appendChild(el('p', 'ev-desk', ev.deskripsi));
+    if (isHttps(ev.tautan)) {
+      var t = el('a', 'ev-link-btn', 'Buka tautan event');
+      t.href = ev.tautan; t.target = '_blank'; t.rel = 'noopener noreferrer';
+      dialog.appendChild(t);
+    }
+    lapis.appendChild(dialog);
+    document.body.appendChild(lapis);
+    document.body.style.overflow = 'hidden';
+    var tutupPopup = function () {
+      document.removeEventListener('keydown', onKey);
+      lapis.remove();
+      document.body.style.overflow = '';
+      if (pemicu && pemicu.focus) pemicu.focus();
+    };
+    var onKey = function (e) { if (e.key === 'Escape') tutupPopup(); };
+    tutup.addEventListener('click', tutupPopup);
+    lapis.addEventListener('click', function (e) { if (e.target === lapis) tutupPopup(); });
+    document.addEventListener('keydown', onKey);
+    tutup.focus();
   };
 
   var ambil = function (query) {
@@ -149,6 +199,13 @@
     '.ev-dot.akan { background: #1b2a4a; }' +
     '.ev-dot.jalan { background: #1b7f3b; }' +
     '.ev-dot.selesai { background: #999; }' +
+    '.ev-detail { align-self: flex-start; margin-top: 4px; background: #fff; color: #1b2a4a; border: 1px solid #1b2a4a; border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }' +
+    '.ev-detail:hover { background: #eef2f8; }' +
+    '.ev-lapis { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }' +
+    '.ev-dialog { position: relative; background: #fff; color: #111; border-radius: 12px; width: 100%; max-width: 520px; max-height: 90vh; overflow: auto; padding: 20px; display: flex; flex-direction: column; gap: 10px; }' +
+    '.ev-dialog .ev-poster { max-height: 60vh; width: auto; max-width: 100%; align-self: center; }' +
+    '.ev-tutup { position: absolute; top: 12px; right: 12px; background: #fff; border: 1px solid #c9d1df; border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; }' +
+    '.ev-link-btn { align-self: flex-start; background: #1b2a4a; color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }' +
     '#event[hidden] { display: none !important; }';
   var style = document.createElement('style');
   style.textContent = CSS;
