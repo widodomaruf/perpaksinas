@@ -248,6 +248,7 @@
       nav.main a:hover, nav.main a:active { background: rgba(0,32,96,.06); }
       body { padding-bottom: 0; animation-fill-mode: backwards; }
     }
+      .forum-cari input { width: 100%; max-width: 420px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
   </style>
   <style>
     .news-page-list { display: grid; gap: 16px; margin-top: 18px; }
@@ -361,6 +362,7 @@
       <button type="button" data-f="kl" aria-pressed="false">Kementerian, Lembaga &amp; BUMN</button>
       <button type="button" data-f="komunitas" aria-pressed="false">Komunitas</button>
     </nav>
+    <div class="forum-cari" style="margin-top: 16px;"><input type="search" id="forum-cari" placeholder="Cari nama forum atau wilayah..." aria-label="Cari forum" autocomplete="off"></div>
     <div id="forum-grid" class="grid" style="margin-top: 18px;"><div class="meta">Memuat forum...</div></div>
   </main>
 
@@ -421,6 +423,7 @@
         return (a.nama || '').localeCompare(b.nama || '', 'id');
       };
       var current = 'all';
+      var keyword = '';
       var ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>';
       var ICON_IG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>';
       var icon = function (svg) { var w = document.createElement('span'); w.innerHTML = svg; return w.firstChild; };
@@ -485,8 +488,13 @@
 
       var renderGrid = function () {
         grid.textContent = '';
-        var list = rows.filter(function (r) { return current === 'all' || r.kategori === current; });
-        if (!list.length) { grid.appendChild(el('div', 'meta', 'Belum ada forum di kategori ini.')); return; }
+        var q = keyword.trim().toLowerCase();
+        var list = rows.filter(function (r) {
+          if (current !== 'all' && r.kategori !== current) return false;
+          if (!q) return true;
+          return ((r.nama || '') + ' ' + (r.nama_lengkap || '') + ' ' + (r.wilayah || '')).toLowerCase().indexOf(q) !== -1;
+        });
+        if (!list.length) { grid.appendChild(el('div', 'meta', q ? 'Tidak ada forum yang cocok dengan pencarian.' : 'Belum ada forum di kategori ini.')); return; }
         list.forEach(function (r) {
           var card = el('article', 'card forum-card');
           var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = 'assets/logo-icon-128.webp'; lg.alt = ''; lg.loading = 'lazy'; logo.appendChild(lg); card.appendChild(logo);
@@ -513,6 +521,8 @@
           grid.appendChild(card);
         });
       };
+
+      document.getElementById('forum-cari').addEventListener('input', function (e) { keyword = e.target.value; renderGrid(); });
 
       filters.forEach(function (btn) {
         btn.addEventListener('click', function () {
