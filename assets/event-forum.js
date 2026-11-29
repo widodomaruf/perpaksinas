@@ -41,6 +41,16 @@
     return { label: 'Selesai', cls: 'selesai' };
   };
 
+  // Ringkas teks untuk kartu: spasi dirapikan, dipotong di batas kata, diberi "…".
+  var ringkas = function (teks, maks) {
+    var t = String(teks).replace(/\s+/g, ' ').trim();
+    if (t.length <= maks) return t;
+    var potong = t.slice(0, maks);
+    var spasi = potong.lastIndexOf(' ');
+    if (spasi > maks * 0.6) potong = potong.slice(0, spasi);
+    return potong.replace(/[\s,.;:\-]+$/, '') + '\u2026';
+  };
+
   var isHttps = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
 
   // Poster hanya path relatif aman (bukan URL eksternal atau javascript:).
@@ -86,7 +96,7 @@
       kartu.appendChild(f);
     }
     if (ev.lokasi) kartu.appendChild(el('p', 'ev-lokasi', ev.lokasi));
-    if (opsi.tampilDeskripsi && ev.deskripsi) kartu.appendChild(el('p', 'ev-desk', ev.deskripsi));
+    if (opsi.tampilDeskripsi && ev.deskripsi) kartu.appendChild(el('p', 'ev-desk', ringkas(ev.deskripsi, 140)));
     var detail = el('button', 'ev-detail', 'Lihat detail');
     detail.type = 'button';
     detail.addEventListener('click', function () { bukaDetail(ev); });
