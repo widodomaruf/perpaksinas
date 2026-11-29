@@ -1,0 +1,9 @@
+/* PERPAKSINAS – kelas bantu bersama (pengganti style="" inline). */
+.pad-main { padding-top: 40px; padding-bottom: 40px; }
+.sub.sub-lead { margin: 0 0 28px; }
+.sub.note { font-size: 13px; margin-top: 24px; }
+.ttd { margin-top: 14px; }
+.kicker.kicker-light { color: #ffb4b4; }
+.ico.ico-sm { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.mt-24 { margin-top: 24px; }
+.link-navy { color: var(--navy); font-weight: 700; }

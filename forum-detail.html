@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Halaman Forum | PERPAKSINAS</title>
+  <title>Profil forum | PERPAKSINAS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -338,6 +338,8 @@
     .fd-frame { display: block; width: 100%; height: 520px; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; background: #fff; }
     @media (max-width: 600px) { .fd-head { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="assets/event-forum.css">
+  <link rel="stylesheet" href="assets/site-utils.css">
 </head>
 <body>
 
@@ -355,7 +357,7 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top: 40px; padding-bottom: 40px;">
+  <main class="wrap pad-main">
     <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M21 19c0-2-1.5-3.5-4-3.5"/></svg>Forum</p>
     <a class="back" href="forum.html">← Semua forum</a>
     <div id="detail"><div class="meta">Memuat forum...</div></div>
@@ -416,7 +418,7 @@
         box.appendChild(el('div', 'fd-box', 'Forum tidak ditemukan.'));
       };
       if (!slug) { notFound(); return; }
-      var url = SUPABASE_URL + '/rest/v1/forums?select=id,slug,nama,nama_lengkap,wilayah,kategori,email,instagram,ketua&slug=eq.' + encodeURIComponent(slug) + '&limit=1';
+      var url = SUPABASE_URL + '/rest/v1/forums?select=id,slug,nama,nama_lengkap,wilayah,kategori,email,instagram,ketua,logo_path&slug=eq.' + encodeURIComponent(slug) + '&limit=1';
       fetch(url, { headers: { 'apikey': SUPABASE_KEY } })
         .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
         .then(function (rows) {
@@ -426,7 +428,7 @@
           box.textContent = '';
 
           var head = el('div', 'fd-head');
-          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = 'assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
+          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path || 'assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
           var info = el('div');
           info.appendChild(el('div', 'tag', LABEL[r.kategori] || r.kategori));
           info.appendChild(el('h1', '', r.nama));
@@ -457,7 +459,7 @@
             if (site.embed) {
               var frame = el('iframe', 'fd-frame');
               frame.src = site.url; frame.title = 'Pratinjau website ' + r.nama; frame.loading = 'lazy';
-              frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms');
+              frame.setAttribute('sandbox', 'allow-scripts allow-popups allow-forms');
               frame.referrerPolicy = 'no-referrer-when-downgrade';
               kw.appendChild(frame);
             }
@@ -495,9 +497,6 @@
       });
     })();
   </script>
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/vendor/motion.js"></script>
   <script src="assets/motion-ui.js"></script>
 </body>

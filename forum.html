@@ -248,6 +248,8 @@
       nav.main a:hover, nav.main a:active { background: rgba(0,32,96,.06); }
       body { padding-bottom: 0; animation-fill-mode: backwards; }
     }
+      .forum-cari { margin-top: 16px; }
+      .forum-grid-list { margin-top: 18px; }
       .forum-cari input { width: 100%; max-width: 420px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
   </style>
   <style>
@@ -330,6 +332,7 @@
     .bar-n { text-align: right; font-weight: 700; color: var(--navy); }
     @media (max-width: 760px) { .chart-wrap { grid-template-columns: 1fr; } }
   </style>
+  <link rel="stylesheet" href="assets/site-utils.css">
 </head>
 <body>
 
@@ -347,7 +350,7 @@
     </div>
   </header>
 
-  <main class="wrap" style="padding-top: 40px; padding-bottom: 40px;">
+  <main class="wrap pad-main">
     <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M21 19c0-2-1.5-3.5-4-3.5"/></svg>Forum</p>
     <h1>Forum PAKSI dan API</h1>
     <p class="sub">Daftar forum penyuluh antikorupsi di provinsi, kementerian, lembaga, dan BUMN, serta komunitas yang terhimpun di PERPAKSINAS.</p>
@@ -362,8 +365,8 @@
       <button type="button" data-f="kl" aria-pressed="false">Kementerian, Lembaga &amp; BUMN</button>
       <button type="button" data-f="komunitas" aria-pressed="false">Komunitas</button>
     </nav>
-    <div class="forum-cari" style="margin-top: 16px;"><input type="search" id="forum-cari" placeholder="Cari nama forum atau wilayah..." aria-label="Cari forum" autocomplete="off"></div>
-    <div id="forum-grid" class="grid" style="margin-top: 18px;"><div class="meta">Memuat forum...</div></div>
+    <div class="forum-cari"><input type="search" id="forum-cari" placeholder="Cari nama forum atau wilayah..." aria-label="Cari forum" autocomplete="off"></div>
+    <div id="forum-grid" class="grid forum-grid-list"><div class="meta">Memuat forum...</div></div>
   </main>
 
 <footer class="site">
@@ -406,7 +409,7 @@
       var summary = document.getElementById('summary');
       var filters = document.querySelectorAll('.kat-filter button');
       var LABEL = { provinsi: 'Forum provinsi', kl: 'Kementerian, lembaga & BUMN', komunitas: 'Komunitas', lainnya: 'Lainnya', kabupaten_kota: 'Kabupaten/Kota', profesi: 'Profesi', bumn: 'BUMN' };
-      var url = SUPABASE_URL + '/rest/v1/forums?select=slug,nama,nama_lengkap,wilayah,kategori,email,instagram&kategori=neq.perpaksinas&order=nama.asc';
+      var url = SUPABASE_URL + '/rest/v1/forums?select=slug,nama,nama_lengkap,wilayah,kategori,email,instagram,logo_path&kategori=neq.perpaksinas&order=nama.asc';
       var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
       var rows = [];
       var KAT_ORDER = { provinsi: 0, kl: 1, komunitas: 2, lainnya: 3 };
@@ -497,7 +500,7 @@
         if (!list.length) { grid.appendChild(el('div', 'meta', q ? 'Tidak ada forum yang cocok dengan pencarian.' : 'Belum ada forum di kategori ini.')); return; }
         list.forEach(function (r) {
           var card = el('article', 'card forum-card');
-          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = 'assets/logo-icon-128.webp'; lg.alt = ''; lg.loading = 'lazy'; logo.appendChild(lg); card.appendChild(logo);
+          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path || 'assets/logo-icon-128.webp'; lg.alt = 'Logo ' + r.nama; lg.loading = 'lazy'; logo.appendChild(lg); card.appendChild(logo);
           card.appendChild(el('div', 'tag', LABEL[r.kategori] || r.kategori));
           var h = el('h4');
           var link = el('a', 'stretch', r.nama); link.href = 'forum-detail.html?slug=' + encodeURIComponent(r.slug);
@@ -572,9 +575,6 @@
       });
     })();
   </script>
-  <script src="assets/vendor/gsap.min.js"></script>
-  <script src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/vendor/motion.js"></script>
   <script src="assets/motion-ui.js"></script>
 </body>
