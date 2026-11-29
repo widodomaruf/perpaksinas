@@ -658,6 +658,16 @@
       </div>
     </section>
 
+    <!-- RIWAYAT KEGIATAN SEMUA FORUM (profil PERPAKSINAS) -->
+    <section class="block" id="kegiatan" hidden>
+      <div class="wrap">
+        <p class="kicker">Kegiatan</p>
+        <h2>Riwayat kegiatan forum</h2>
+        <p class="sub">Seluruh kegiatan forum PAKSI dan API, dari yang akan datang hingga yang sudah selesai.</p>
+        <div class="ev-list" id="kegiatan-list"></div>
+      </div>
+    </section>
+
     <!-- FORUM RINGKASAN -->
     <section class="block" id="forum">
       <div class="wrap">
@@ -944,6 +954,7 @@
   <script src="assets/event-forum.js"></script>
   <script>
     PaksiEvent.beranda(document.getElementById('event-list'), document.getElementById('event'));
+    PaksiEvent.semua(document.getElementById('kegiatan-list'), document.getElementById('kegiatan'));
   </script>
 </body>
 </html>
