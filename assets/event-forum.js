@@ -227,6 +227,8 @@
     '.ev-dialog .ev-poster { max-height: 60vh; width: auto; max-width: 100%; align-self: center; }' +
     '.ev-tutup { position: absolute; top: 12px; right: 12px; background: #fff; border: 1px solid #c9d1df; border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; }' +
     '.ev-link-btn { align-self: flex-start; background: #1b2a4a; color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }' +
+    '.ev-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 2px 12px; }' +
+    '.ev-slider > .ev-card { flex: 0 0 min(320px, 85%); scroll-snap-align: start; }' +
     '#event[hidden], #kegiatan[hidden] { display: none !important; }';
   var style = document.createElement('style');
   style.textContent = CSS;
