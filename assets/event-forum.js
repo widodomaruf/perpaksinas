@@ -155,6 +155,19 @@
     }).catch(function () { sectionEl.hidden = true; });
   };
 
+  // Profil PERPAKSINAS: seluruh kegiatan semua forum, terbaru di atas. Bagian disembunyikan bila kosong.
+  var semua = function (listEl, sectionEl) {
+    ambil('status=eq.terbit&order=tanggal_mulai.desc').then(function (rows) {
+      var now = Date.now();
+      listEl.textContent = '';
+      if (!rows.length) { sectionEl.hidden = true; return; }
+      rows.forEach(function (ev) {
+        listEl.appendChild(buatKartu(ev, now, { tampilForum: true, tampilDeskripsi: false, gaya: 'riwayat' }));
+      });
+      sectionEl.hidden = false;
+    }).catch(function () { sectionEl.hidden = true; });
+  };
+
   // Profil forum: seluruh riwayat event forum, terbaru di atas.
   var riwayat = function (listEl, forumId) {
     listEl.textContent = '';
@@ -206,10 +219,10 @@
     '.ev-dialog .ev-poster { max-height: 60vh; width: auto; max-width: 100%; align-self: center; }' +
     '.ev-tutup { position: absolute; top: 12px; right: 12px; background: #fff; border: 1px solid #c9d1df; border-radius: 8px; padding: 4px 10px; font-size: 13px; cursor: pointer; }' +
     '.ev-link-btn { align-self: flex-start; background: #1b2a4a; color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }' +
-    '#event[hidden] { display: none !important; }';
+    '#event[hidden], #kegiatan[hidden] { display: none !important; }';
   var style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
 
-  window.PaksiEvent = { beranda: beranda, riwayat: riwayat };
+  window.PaksiEvent = { beranda: beranda, riwayat: riwayat, semua: semua };
 })();
