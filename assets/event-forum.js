@@ -314,10 +314,10 @@
     '.ev-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 2px 12px; }' +
     '.ev-slider > .ev-card { flex: 0 0 min(320px, 85%); scroll-snap-align: start; }' +
     '.kal { margin-top: 18px; }' +
-    '.kal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; max-width: 420px; }' +
+    '.kal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; max-width: 600px; }' +
     '.kal-judul { font-weight: 700; color: #1b2a4a; font-size: 16px; }' +
     '.kal-nav { background: #fff; border: 1px solid #c9d1df; border-radius: 8px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; color: #1b2a4a; }' +
-    '.kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 420px; }' +
+    '.kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 600px; }' +
     '.kal-wd { font-size: 11px; text-align: center; color: #666; padding: 4px 0; }' +
     '.kal-sel { position: relative; background: #fff; border: 1px solid #e3e8f0; border-radius: 8px; padding: 9px 0; font-size: 13px; cursor: pointer; color: #111; }' +
     '.kal-sel.ada { border-color: #1b2a4a; font-weight: 700; }' +
