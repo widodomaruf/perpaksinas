@@ -1,6 +1,8 @@
 /* PERPAKSINAS – animasi situs: Lenis (scroll halus), GSAP + ScrollTrigger (reveal & hitung angka), Motion (menu & tombol).
    Dimuat setelah assets/vendor/*. Dimatikan otomatis bila pengguna memilih prefers-reduced-motion. */
 (function () {
+  // Halaman dipulihkan dari back-forward cache: muat ulang agar konten dan animasi tidak tertahan.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) window.location.reload(); });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasGsap = !!window.gsap && !!window.ScrollTrigger;
   var M = window.Motion;
