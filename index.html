@@ -378,6 +378,7 @@
         <a href="#pengurus">Pengurus</a>
         <a href="#tugas">Tugas</a>
         <a href="berita.html">Berita</a>
+        <a href="#event">Event</a>
         <a href="forum.html">Forum</a>
         <a href="#anggota">Anggota</a>
         <a href="aturan-organisasi.html">Aturan</a>
@@ -644,6 +645,16 @@
             <a class="news-more" href="berita.html">Lihat berita terlengkap &rarr;</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- EVENT FORUM (hanya event yang belum selesai; riwayat ada di profil forum) -->
+    <section class="block alt" id="event" hidden>
+      <div class="wrap">
+        <p class="kicker">Event</p>
+        <h2>Event forum PAKSI dan API</h2>
+        <p class="sub">Event yang sedang berlangsung dan akan datang. Setelah selesai, event tersimpan di profil forum penyelenggara.</p>
+        <div class="ev-list" id="event-list"></div>
       </div>
     </section>
 
@@ -930,5 +941,9 @@
   <script src="assets/vendor/lenis.min.js"></script>
   <script src="assets/vendor/motion.js"></script>
   <script src="assets/motion-ui.js"></script>
+  <script src="assets/event-forum.js"></script>
+  <script>
+    PaksiEvent.beranda(document.getElementById('event-list'), document.getElementById('event'));
+  </script>
 </body>
 </html>
