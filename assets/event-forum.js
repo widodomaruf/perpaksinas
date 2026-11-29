@@ -6,7 +6,7 @@
   var SUPABASE_URL = 'https://scxflkmpaxnxnuqfvxtg.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
   var TZ = 'Asia/Jakarta';
-  var SELECT = 'select=id,judul,deskripsi,tanggal_mulai,tanggal_selesai,lokasi,tautan,forums(nama,slug)';
+  var SELECT = 'select=id,judul,deskripsi,tanggal_mulai,tanggal_selesai,lokasi,tautan,poster_url,forums(nama,slug)';
 
   var el = function (tag, cls, text) {
     var n = document.createElement(tag);
@@ -38,6 +38,11 @@
   var buatKartu = function (ev, now, opsi) {
     var st = statusEvent(ev, now);
     var kartu = el('article', 'ev-card');
+    if (typeof ev.poster_url === 'string' && ev.poster_url && !/^(https?:|\/\/|javascript:)/i.test(ev.poster_url)) {
+      var img = el('img', 'ev-poster');
+      img.src = ev.poster_url; img.alt = ev.judul; img.loading = 'lazy';
+      kartu.appendChild(img);
+    }
     var atas = el('div', 'ev-meta');
     atas.appendChild(el('span', 'ev-badge ' + st.cls, st.label));
     atas.appendChild(el('span', '', fmtTanggal(ev.tanggal_mulai)));
@@ -111,6 +116,7 @@
     '.ev-badge.selesai { background: #f1f1f1; color: #555; }' +
     '.ev-forum a, .ev-link { color: var(--navy, #1b2a4a); font-weight: 700; }' +
     '.ev-link { font-size: 14px; }' +
+    '.ev-poster { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; margin-bottom: 4px; }' +
     '.ev-lokasi, .ev-desk { color: var(--muted, #555) !important; }' +
     '#event[hidden] { display: none !important; }';
   var style = document.createElement('style');
