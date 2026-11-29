@@ -319,7 +319,11 @@
     .person { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: start; }
     .person .p-ico { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,32,96,.08); display: grid; place-items: center; color: var(--navy); }
     .person .p-ico svg { width: 20px; height: 20px; }
-</style>
+    .tentang-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    .tentang-tabs a { padding: 6px 14px; border: 1px solid currentColor; border-radius: 999px; text-decoration: none; font-size: 14px; }
+    .tentang-sub { margin-top: 40px; }
+    #anggota[hidden] { display: none !important; }
+  </style>
   <style>
     .forum-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 24px; }
     .cat-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
@@ -380,8 +384,6 @@
         <a href="#kegiatan">Kegiatan</a>
         <a href="forum.html">Forum</a>
         <a href="#layanan">Layanan</a>
-        <a href="#anggota">Anggota</a>
-        <a href="aturan-organisasi.html">Anggaran Dasar</a>
       </nav>
       <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-main"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -399,7 +401,7 @@
           <p class="tagline">MANDIRI – INDEPENDEN – BERDAYA</p>
           <p class="intro">Wadah bersama para penyuluh antikorupsi dari provinsi, kabupaten/kota, kementerian/lembaga, dan asosiasi di seluruh Indonesia.</p>
           <div class="btns">
-            <a class="btn-light" href="#riwayat">Lihat riwayat</a>
+            <a class="btn-light" href="#tentang-riwayat">Lihat riwayat</a>
           </div>
         </div>
         <div class="hero-logo">
@@ -445,10 +447,13 @@
           <p>Dibentuk 10 Desember 2022 di Jakarta dan dideklarasikan pada Apel Besar TAPAKSIAPI 2022 di Gedung Merah Putih KPK. Anggaran Dasar ditetapkan di Pekanbaru pada 24 November 2023.</p>
         </div>
       </div>
-    </section>
-
-    <!-- RIWAYAT -->
-    <section class="block alt" id="riwayat">
+      <nav class="tentang-tabs" aria-label="Halaman Tentang">
+        <a href="#tentang">Apa itu</a>
+        <a href="#tentang-riwayat">Perjalanan</a>
+        <a href="#tentang-pengurus">Pengurus</a>
+        <a href="#tentang-tugas">Tugas pokok</a>
+      </nav>
+    <div class="tentang-sub" id="tentang-riwayat">
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Riwayat</p>
         <h2>Perjalanan Paksi dan PERPAKSINAS</h2>
@@ -503,10 +508,8 @@
         </div>
         <div class="note">Data terakhir: 2026.</div>
       </div>
-    </section>
-
-    <!-- PENGURUS -->
-    <section class="block" id="pengurus">
+    </div>
+    <div class="tentang-sub" id="tentang-pengurus">
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Kepengurusan</p>
         <h2>Pengurus PERPAKSINAS</h2>
@@ -550,10 +553,8 @@
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="nm">Master Daisy Novira</div></div>
         </div>
       </div>
-    </section>
-
-    <!-- TUGAS -->
-    <section class="block alt" id="tugas">
+    </div>
+    <div class="tentang-sub" id="tentang-tugas">
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Tugas &amp; Wewenang</p>
         <h2>Tugas pokok dan fungsi</h2>
@@ -629,7 +630,14 @@
       
         <p style="margin-top: 24px;"><a href="aturan-organisasi.html" style="color: var(--navy); font-weight: 700;">Baca Aturan Organisasi (AD) per pasal →</a></p>
       </div>
+    </div>
     </section>
+
+    <!-- RIWAYAT -->
+
+    <!-- PENGURUS -->
+
+    <!-- TUGAS -->
 
     <!-- BERITA FORUM -->
     <section class="block" id="berita">
@@ -672,10 +680,6 @@
         <h2>Forum PAKSI dan API</h2>
         <p class="sub">Ringkasan forum penyuluh antikorupsi yang terhimpun di PERPAKSINAS.</p>
         <div class="forum-cats" id="forum-summary"><div class="meta">Memuat ringkasan...</div></div>
-        <section class="chart-wrap" aria-label="Visualisasi forum">
-          <div class="chart-card"><h3><svg class="ico" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>Komposisi kategori</h3><div id="donut"></div><div id="donut-legend" class="legend"></div></div>
-          <div class="chart-card"><h3><svg class="ico" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Sebaran wilayah</h3><div id="bars"></div></div>
-        </section>
         <a href="forum.html">Lihat semua forum &rarr;</a>
       </div>
     </section>
@@ -685,7 +689,7 @@
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Layanan</p>
         <h2>Layanan Antikorupsi</h2>
-        <p class="sub">Tautan layanan dan sumber belajar yang berguna bagi penyuluh antikorupsi.</p>
+        <p class="sub">Tautan ke layanan dan sumber belajar KPK. Semua tautan dibuka di tab baru.</p>
         <div class="layanan-grid layanan-slide">
           <a class="layanan-card" href="https://lsp.kpk.go.id/" target="_blank" rel="noopener noreferrer">
             <span class="lg"><img src="assets/layanan-lsp.webp" alt="LSP-KPK" loading="lazy"></span>
@@ -717,7 +721,7 @@
     </section>
 
     <!-- ANGGOTA -->
-    <section class="block alt" id="anggota">
+    <section class="block alt" id="anggota" hidden>
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3M15 13h3M6 16c.5-1.5 1.8-2 3-2s2.5.5 3 2"/></svg>Anggota</p>
         <h2>Direktori penyuluh</h2>
@@ -743,12 +747,11 @@
           <h4>Navigasi Halaman</h4>
           <ul>
             <li><a href="#tentang">Tentang</a></li>
+            <li><a href="aturan-organisasi.html">Anggaran Dasar</a></li>
             <li><a href="berita.html">Berita</a></li>
             <li><a href="#kegiatan">Kegiatan</a></li>
             <li><a href="forum.html">Forum</a></li>
             <li><a href="#layanan">Layanan</a></li>
-            <li><a href="#anggota">Anggota</a></li>
-            <li><a href="aturan-organisasi.html">Anggaran Dasar</a></li>
           </ul>
         </div>
         <div class="layanan-links">
@@ -890,6 +893,7 @@
       };
 
       var renderCharts = function () {
+        if (!document.getElementById('donut')) return;
         var donut = document.getElementById('donut'), legend = document.getElementById('donut-legend'), bars = document.getElementById('bars');
         donut.textContent = ''; legend.textContent = ''; bars.textContent = '';
         var parts = [['provinsi', 'Forum provinsi'], ['kl', 'Kementerian, lembaga & BUMN'], ['komunitas', 'Komunitas']].map(function (p) {
