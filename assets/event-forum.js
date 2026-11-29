@@ -163,15 +163,89 @@
     }).catch(function () { sectionEl.hidden = true; });
   };
 
-  // Profil PERPAKSINAS: seluruh kegiatan semua forum, terbaru di atas. Bagian disembunyikan bila kosong.
-  var semua = function (listEl, sectionEl) {
-    ambil('status=eq.terbit&order=tanggal_mulai.desc').then(function (rows) {
-      var now = Date.now();
-      listEl.textContent = '';
+  // Profil PERPAKSINAS: kalender bulanan semua kegiatan forum. Klik kegiatan membuka profil forum penyelenggara.
+  var BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  var HARI = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  var kunciHari = function (iso) {
+    return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso));
+  };
+
+  var kalender = function (rootEl, sectionEl) {
+    ambil('status=eq.terbit&order=tanggal_mulai.asc').then(function (rows) {
       if (!rows.length) { sectionEl.hidden = true; return; }
+      var perHari = {};
       rows.forEach(function (ev) {
-        listEl.appendChild(buatKartu(ev, now, { tampilForum: true, tampilDeskripsi: false, gaya: 'riwayat' }));
+        var k = kunciHari(ev.tanggal_mulai);
+        (perHari[k] = perHari[k] || []).push(ev);
       });
+      var now = Date.now();
+      var awal = rows.find(function (ev) { return new Date(ev.tanggal_mulai).getTime() >= now; }) || rows[rows.length - 1];
+      var tahun = +kunciHari(awal.tanggal_mulai).slice(0, 4);
+      var bulan = +kunciHari(awal.tanggal_mulai).slice(5, 7) - 1;
+      var pilih = null;
+
+      var render = function () {
+        rootEl.textContent = '';
+        var head = el('div', 'kal-head');
+        var prev = el('button', 'kal-nav', '‹');
+        prev.type = 'button'; prev.setAttribute('aria-label', 'Bulan sebelumnya');
+        var judul = el('div', 'kal-judul', BULAN[bulan] + ' ' + tahun);
+        var next = el('button', 'kal-nav', '›');
+        next.type = 'button'; next.setAttribute('aria-label', 'Bulan berikutnya');
+        prev.addEventListener('click', function () {
+          bulan--; if (bulan < 0) { bulan = 11; tahun--; } pilih = null; render();
+        });
+        next.addEventListener('click', function () {
+          bulan++; if (bulan > 11) { bulan = 0; tahun++; } pilih = null; render();
+        });
+        head.appendChild(prev); head.appendChild(judul); head.appendChild(next);
+        rootEl.appendChild(head);
+
+        var grid = el('div', 'kal-grid');
+        HARI.forEach(function (h) { grid.appendChild(el('div', 'kal-wd', h)); });
+        var offset = (new Date(Date.UTC(tahun, bulan, 1)).getUTCDay() + 6) % 7;
+        for (var i = 0; i < offset; i++) grid.appendChild(el('div', 'kal-kosong'));
+        var jumlah = new Date(Date.UTC(tahun, bulan + 1, 0)).getUTCDate();
+        for (var d = 1; d <= jumlah; d++) {
+          (function (d) {
+            var key = tahun + '-' + p2(bulan + 1) + '-' + p2(d);
+            var ada = perHari[key] || [];
+            var sel = el('button', 'kal-sel' + (ada.length ? ' ada' : '') + (pilih === key ? ' aktif' : ''), String(d));
+            sel.type = 'button';
+            sel.setAttribute('aria-label', d + ' ' + BULAN[bulan] + (ada.length ? ', ' + ada.length + ' kegiatan' : ''));
+            if (ada.length) sel.appendChild(el('span', 'kal-dot'));
+            sel.addEventListener('click', function () { pilih = pilih === key ? null : key; render(); });
+            grid.appendChild(sel);
+          })(d);
+        }
+        rootEl.appendChild(grid);
+
+        var prefix = tahun + '-' + p2(bulan + 1);
+        var daftar = pilih
+          ? (perHari[pilih] || [])
+          : Object.keys(perHari).filter(function (k) { return k.indexOf(prefix) === 0; }).sort()
+              .reduce(function (acc, k) { return acc.concat(perHari[k]); }, []);
+
+        var list = el('div', 'kal-list');
+        if (!daftar.length) {
+          list.appendChild(el('p', 'kal-kosong-txt', 'Tidak ada kegiatan' + (pilih ? ' pada tanggal ini.' : ' di bulan ini.')));
+        }
+        var fmtJam = new Intl.DateTimeFormat('id-ID', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+        daftar.forEach(function (ev) {
+          var st = statusEvent(ev, now);
+          var item = el(ev.forums && ev.forums.slug ? 'a' : 'div', 'kal-item');
+          if (ev.forums && ev.forums.slug) item.href = 'forum-detail.html?slug=' + encodeURIComponent(ev.forums.slug);
+          item.appendChild(el('span', 'kal-tgl', fmtJam.format(new Date(ev.tanggal_mulai)) + ' WIB'));
+          item.appendChild(el('strong', '', ev.judul));
+          if (ev.forums) item.appendChild(el('span', 'kal-forum', ev.forums.nama));
+          item.appendChild(el('span', 'ev-badge ' + st.cls, st.label));
+          list.appendChild(item);
+        });
+        rootEl.appendChild(list);
+      };
+
+      render();
       sectionEl.hidden = false;
     }).catch(function () { sectionEl.hidden = true; });
   };
@@ -229,10 +303,28 @@
     '.ev-link-btn { align-self: flex-start; background: #1b2a4a; color: #fff; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 14px; text-decoration: none; }' +
     '.ev-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 2px 12px; }' +
     '.ev-slider > .ev-card { flex: 0 0 min(320px, 85%); scroll-snap-align: start; }' +
+    '.kal { margin-top: 18px; }' +
+    '.kal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; max-width: 420px; }' +
+    '.kal-judul { font-weight: 700; color: #1b2a4a; font-size: 16px; }' +
+    '.kal-nav { background: #fff; border: 1px solid #c9d1df; border-radius: 8px; width: 36px; height: 36px; font-size: 18px; cursor: pointer; color: #1b2a4a; }' +
+    '.kal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 420px; }' +
+    '.kal-wd { font-size: 11px; text-align: center; color: #666; padding: 4px 0; }' +
+    '.kal-sel { position: relative; background: #fff; border: 1px solid #e3e8f0; border-radius: 8px; padding: 9px 0; font-size: 13px; cursor: pointer; color: #111; }' +
+    '.kal-sel.ada { border-color: #1b2a4a; font-weight: 700; }' +
+    '.kal-sel.aktif { background: #1b2a4a; color: #fff; }' +
+    '.kal-dot { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; border-radius: 50%; background: #1b7f3b; }' +
+    '.kal-sel.aktif .kal-dot { background: #fff; }' +
+    '.kal-list { display: grid; gap: 10px; margin-top: 16px; }' +
+    '.kal-item { display: flex; flex-direction: column; gap: 4px; background: #fff; border: 1px solid #dcdcdc; border-radius: 10px; padding: 12px 14px; text-decoration: none; color: #111; }' +
+    'a.kal-item:hover { border-color: #1b2a4a; }' +
+    '.kal-item strong { font-size: 15px; }' +
+    '.kal-tgl { font-size: 12px; color: #666; }' +
+    '.kal-forum { font-size: 13px; color: #1b2a4a; font-weight: 700; }' +
+    '.kal-kosong-txt { color: #666; font-size: 14px; }' +
     '#event[hidden], #kegiatan[hidden] { display: none !important; }';
   var style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);
 
-  window.PaksiEvent = { beranda: beranda, riwayat: riwayat, semua: semua };
+  window.PaksiEvent = { beranda: beranda, riwayat: riwayat, kalender: kalender };
 })();
