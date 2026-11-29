@@ -331,7 +331,7 @@
     '.kal-tgl { font-size: 12px; color: #666; }' +
     '.kal-forum { font-size: 13px; color: #1b2a4a; font-weight: 700; }' +
     '.kal-kosong-txt { color: #666; font-size: 14px; }' +
-    '#event[hidden], #kegiatan[hidden] { display: none !important; }';
+    '#kegiatan-aktif-wrap[hidden], #kegiatan-kal-wrap[hidden] { display: none !important; }';
   var style = document.createElement('style');
   style.textContent = CSS;
   document.head.appendChild(style);

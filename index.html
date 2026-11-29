@@ -376,12 +376,10 @@
       <a href="#beranda"><img src="assets/logo-perpaksinas-300.png" alt="PERPAKSINAS"></a>
       <nav class="main" id="nav-main">
         <a href="#tentang">Tentang</a>
-        <a href="#riwayat">Riwayat</a>
-        <a href="#pengurus">Pengurus</a>
-        <a href="#tugas">Tugas</a>
         <a href="berita.html">Berita</a>
-        <a href="#event">Event</a>
+        <a href="#kegiatan">Kegiatan</a>
         <a href="forum.html">Forum</a>
+        <a href="#layanan">Layanan</a>
         <a href="#anggota">Anggota</a>
         <a href="aturan-organisasi.html">Anggaran Dasar</a>
       </nav>
@@ -650,23 +648,20 @@
       </div>
     </section>
 
-    <!-- EVENT FORUM (hanya event yang belum selesai; riwayat ada di profil forum) -->
-    <section class="block alt" id="event" hidden>
-      <div class="wrap">
-        <p class="kicker">Event</p>
-        <h2>Event forum PAKSI dan API</h2>
-        <p class="sub">Event yang sedang berlangsung dan akan datang. Setelah selesai, event tersimpan di profil forum penyelenggara.</p>
-        <div class="ev-list ev-slider" id="event-list"></div>
-      </div>
-    </section>
-
-    <!-- RIWAYAT KEGIATAN SEMUA FORUM (profil PERPAKSINAS) -->
-    <section class="block" id="kegiatan" hidden>
+    <!-- KEGIATAN FORUM: event berjalan/akan datang + kalender seluruh kegiatan -->
+    <section class="block alt" id="kegiatan">
       <div class="wrap">
         <p class="kicker">Kegiatan</p>
-        <h2>Riwayat kegiatan forum</h2>
-        <p class="sub">Seluruh kegiatan forum PAKSI dan API, dari yang akan datang hingga yang sudah selesai.</p>
-        <div class="kal" id="kegiatan-list"></div>
+        <h2>Kegiatan forum PAKSI dan API</h2>
+        <p class="sub">Event yang sedang berlangsung dan akan datang, serta kalender seluruh kegiatan forum. Setelah selesai, kegiatan tetap tercatat di kalender dan profil forum penyelenggara.</p>
+        <div class="kegiatan-sub" id="kegiatan-aktif-wrap" hidden>
+          <h3>Sedang dan akan datang</h3>
+          <div class="ev-list ev-slider" id="event-list"></div>
+        </div>
+        <div class="kegiatan-sub" id="kegiatan-kal-wrap" hidden>
+          <h3>Kalender kegiatan</h3>
+          <div class="kal" id="kegiatan-list"></div>
+        </div>
       </div>
     </section>
 
@@ -748,11 +743,10 @@
           <h4>Navigasi Halaman</h4>
           <ul>
             <li><a href="#tentang">Tentang</a></li>
-            <li><a href="#riwayat">Riwayat</a></li>
-            <li><a href="#pengurus">Pengurus</a></li>
-            <li><a href="#tugas">Tugas</a></li>
             <li><a href="berita.html">Berita</a></li>
+            <li><a href="#kegiatan">Kegiatan</a></li>
             <li><a href="forum.html">Forum</a></li>
+            <li><a href="#layanan">Layanan</a></li>
             <li><a href="#anggota">Anggota</a></li>
             <li><a href="aturan-organisasi.html">Anggaran Dasar</a></li>
           </ul>
@@ -955,8 +949,8 @@
   <script src="assets/motion-ui.js"></script>
   <script src="assets/event-forum.js"></script>
   <script>
-    PaksiEvent.beranda(document.getElementById('event-list'), document.getElementById('event'));
-    PaksiEvent.kalender(document.getElementById('kegiatan-list'), document.getElementById('kegiatan'));
+    PaksiEvent.beranda(document.getElementById('event-list'), document.getElementById('kegiatan-aktif-wrap'));
+    PaksiEvent.kalender(document.getElementById('kegiatan-list'), document.getElementById('kegiatan-kal-wrap'));
   </script>
 </body>
 </html>
