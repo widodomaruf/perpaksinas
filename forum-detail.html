@@ -423,7 +423,7 @@
         box.appendChild(el('div', 'fd-box', 'Forum tidak ditemukan.'));
       };
       if (!slug) { notFound(); return; }
-      var url = SUPABASE_URL + '/rest/v1/forums?select=id,slug,nama,nama_lengkap,wilayah,kategori,email,instagram&slug=eq.' + encodeURIComponent(slug) + '&limit=1';
+      var url = SUPABASE_URL + '/rest/v1/forums?select=id,slug,nama,nama_lengkap,wilayah,kategori,email,instagram,ketua&slug=eq.' + encodeURIComponent(slug) + '&limit=1';
       fetch(url, { headers: { 'apikey': SUPABASE_KEY } })
         .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
         .then(function (rows) {
@@ -439,6 +439,7 @@
           info.appendChild(el('h1', '', r.nama));
           if (r.nama_lengkap) info.appendChild(el('p', 'lengkap', r.nama_lengkap));
           if (r.wilayah) info.appendChild(el('p', '', r.wilayah));
+          if (r.ketua) info.appendChild(el('p', 'ketua', 'Ketua: ' + r.ketua));
           head.appendChild(info);
           box.appendChild(head);
 
