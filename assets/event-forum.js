@@ -27,6 +27,14 @@
     return new Date(ev.tanggal_mulai).getTime() + 24 * 60 * 60 * 1000;
   };
 
+  // Beranda menyembunyikan event mulai 00.00 WIB hari setelah hari terakhir acara.
+  // Hari terakhir = tanggal_selesai, atau tanggal_mulai bila selesai kosong.
+  var beranda_sampai = function (ev) {
+    var ref = ev.tanggal_selesai || ev.tanggal_mulai;
+    var ymd = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ref));
+    return Date.parse(ymd + 'T00:00:00+07:00') + 24 * 60 * 60 * 1000;
+  };
+
   var statusEvent = function (ev, now) {
     if (now < new Date(ev.tanggal_mulai).getTime()) return { label: 'Akan datang', cls: 'akan' };
     if (now <= akhirMs(ev)) return { label: 'Berlangsung', cls: 'jalan' };
@@ -145,7 +153,7 @@
   var beranda = function (listEl, sectionEl) {
     ambil('status=eq.terbit&order=tanggal_mulai.asc').then(function (rows) {
       var now = Date.now();
-      var aktif = rows.filter(function (ev) { return akhirMs(ev) >= now; });
+      var aktif = rows.filter(function (ev) { return now < beranda_sampai(ev); });
       listEl.textContent = '';
       if (!aktif.length) { sectionEl.hidden = true; return; }
       aktif.forEach(function (ev) {
