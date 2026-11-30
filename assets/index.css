@@ -152,7 +152,12 @@
     .person .nm { font-weight: 700; margin: 4px 0 0; }
     .sub-head { font-size: 16px; color: var(--navy); margin: 36px 0 12px; }
     .ketua-blok { margin-bottom: 20px; }
-    .person.ketua-card { background: var(--soft); border-color: var(--navy); }
+    /* Pimpinan (ketua bidang dan sekretariat) dibedakan dari anggota: latar navy, teks putih. */
+    .person.pimpinan { background: var(--navy) !important; border-color: var(--navy) !important; color: #fff; }
+    .person.pimpinan .pos { color: #fff; }
+    .person.pimpinan .nm { font-size: 17px; }
+    .person.pimpinan .p-ico { background: rgba(255,255,255,.16); color: #fff; }
+    .person.pimpinan:hover { box-shadow: 0 16px 40px rgba(0,32,96,.28); }
 
     .note {
       font-size: 14px; color: var(--muted); background: var(--soft);
