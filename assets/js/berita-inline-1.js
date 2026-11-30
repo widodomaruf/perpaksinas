@@ -1,4 +1,5 @@
     (function () {
+      var fotoUrl = function (u) { return /^(https?:)?\/\//.test(u) || u.charAt(0) === '/' ? u : '/' + u; };
       var SUPABASE_URL = 'https://scxflkmpaxnxnuqfvxtg.supabase.co';
       var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
 var SITE = 'https://perpaksinas.web.id';
@@ -91,7 +92,7 @@ var SITE = 'https://perpaksinas.web.id';
             title.textContent = b.judul;
             var box = el('article', 'detail');
             box.appendChild(el('div', 'meta', [b.forums && b.forums.nama, fmt(b.published_at)].filter(Boolean).join(' · ')));
-            if (b.gambar_url) { var img = el('img'); img.src = b.gambar_url; img.alt = ''; box.appendChild(img); }
+            if (b.gambar_url) { var img = el('img'); img.src = fotoUrl(b.gambar_url); img.alt = ''; box.appendChild(img); }
             (b.isi || b.ringkasan || '').split(/\n\n+/).forEach(function (para) {
               if (para.trim()) box.appendChild(el('p', 'body', para.trim()));
             });
@@ -107,7 +108,7 @@ var SITE = 'https://perpaksinas.web.id';
           rows.forEach(function (b) {
             var a = el('a', 'news-item'); a.href = '/berita/' + encodeURIComponent(b.slug);
             var card = el('article', 'news-card');
-            if (b.gambar_url) { var img = el('img'); img.src = b.gambar_url; img.alt = ''; img.loading = 'lazy'; card.appendChild(img); }
+            if (b.gambar_url) { var img = el('img'); img.src = fotoUrl(b.gambar_url); img.alt = ''; img.loading = 'lazy'; card.appendChild(img); }
             card.appendChild(el('div', 'meta', [b.forums && b.forums.nama, fmt(b.published_at)].filter(Boolean).join(' · ')));
             card.appendChild(el('h3', '', b.judul));
             card.appendChild(el('p', '', b.ringkasan || ''));

@@ -1,4 +1,5 @@
     (function () {
+      var fotoUrl = function (u) { return /^(https?:)?\/\//.test(u) || u.charAt(0) === '/' ? u : '/' + u; };
       var SUPABASE_URL = 'https://scxflkmpaxnxnuqfvxtg.supabase.co';
       var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
       var list = document.getElementById('news-list');
@@ -16,7 +17,7 @@
             card.className = 'news-card';
             if (b.gambar_url) {
               var img = document.createElement('img');
-              img.src = b.gambar_url; img.alt = ''; img.loading = 'lazy';
+              img.src = fotoUrl(b.gambar_url); img.alt = ''; img.loading = 'lazy';
               card.appendChild(img);
             }
             var meta = document.createElement('div');
