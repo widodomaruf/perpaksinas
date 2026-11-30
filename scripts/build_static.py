@@ -149,6 +149,7 @@ def main():
     page = page.replace('<div id="timeline"></div>', '<div id="timeline" hidden></div>', 1)
     page = set_content(page, '<p class="body">Alamat ini tidak ada. Mulai dari <a href="/">beranda</a> atau '
                              '<a href="/berita">berita</a>.</p>')
+    page = re.sub(r'\s*<script src="/assets/js/berita-inline-1\.js"></script>', '', page)
     write('404.html', page)
 
     # Sitemap dari data yang sama dengan halaman di atas

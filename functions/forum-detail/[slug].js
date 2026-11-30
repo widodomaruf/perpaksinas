@@ -35,7 +35,7 @@ export async function onRequest(context) {
   const rows = res.ok ? await res.json() : [];
   if (!rows.length) {
     const p = await env.ASSETS.fetch(new URL('/404.html', request.url));
-    return new Response(p.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    return new Response(p.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', ...SEC } });
   }
   const tpl = await (await env.ASSETS.fetch(new URL('/forum-detail.html', request.url))).text();
   return new Response(render(rows[0], tpl), { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', ...SEC } });
