@@ -428,7 +428,7 @@
           box.textContent = '';
 
           var head = el('div', 'fd-head');
-          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path || 'assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
+          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path ? r.logo_path + '?v=2' : 'assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
           var info = el('div');
           info.appendChild(el('div', 'tag', LABEL[r.kategori] || r.kategori));
           info.appendChild(el('h1', '', r.nama));
