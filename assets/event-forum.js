@@ -54,6 +54,8 @@
   var isHttps = function (u) { return typeof u === 'string' && /^https:\/\//.test(u); };
 
   // Poster hanya path relatif aman (bukan URL eksternal atau javascript:).
+  // Path poster relatif (assets/...) dibuat absolut supaya tidak rusak di /forum-detail/<slug>.
+  var posterSrc = function (u) { return u.charAt(0) === '/' ? u : '/' + u; };
   var posterAman = function (ev) {
     return typeof ev.poster_url === 'string' && !!ev.poster_url && !/^(https?:|\/\/|javascript:)/i.test(ev.poster_url);
   };
@@ -63,7 +65,7 @@
     var kartu = el('article', 'ev-card');
     if (posterAman(ev)) {
       var img = el('img', 'ev-poster');
-      img.src = ev.poster_url; img.alt = ev.judul; img.loading = 'lazy';
+      img.src = posterSrc(ev.poster_url); img.alt = ev.judul; img.loading = 'lazy';
       kartu.appendChild(img);
     }
     if (opsi.gaya === 'blok') {
@@ -117,7 +119,7 @@
     dialog.appendChild(tutup);
     if (posterAman(ev)) {
       var img = el('img', 'ev-poster');
-      img.src = ev.poster_url; img.alt = ev.judul;
+      img.src = posterSrc(ev.poster_url); img.alt = ev.judul;
       dialog.appendChild(img);
     }
     var st = statusEvent(ev, Date.now());
