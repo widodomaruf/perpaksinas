@@ -24,7 +24,10 @@ var SITE = 'https://perpaksinas.web.id';
         'kompak-api-jateng': { url: 'https://kompakapijateng.com/', embed: false },
         'paksiapi-jabar': { url: 'https://paksiapijabar.id/', embed: true }
       };
-      var slug = new URLSearchParams(location.search).get('slug');
+      var slugPath = (location.pathname.match(/^\/forum-detail\/([^\/]+)\/?$/) || [])[1];
+      var slugLama = new URLSearchParams(location.search).get('slug');
+      if (slugLama && !slugPath) { location.replace('/forum-detail/' + encodeURIComponent(slugLama)); return; }
+      var slug = slugPath ? decodeURIComponent(slugPath) : null;
       var notFound = function () {
         box.textContent = '';
         box.appendChild(el('div', 'fd-box', 'Forum tidak ditemukan.'));
@@ -37,12 +40,12 @@ var SITE = 'https://perpaksinas.web.id';
           if (!rows.length) { notFound(); return; }
           var r = rows[0];
           document.title = r.nama + ' | PERPAKSINAS';
-          setCanonical(SITE + '/forum-detail?slug=' + encodeURIComponent(r.slug));
+          setCanonical(SITE + '/forum-detail/' + encodeURIComponent(r.slug));
           setMeta('description', 'Profil ' + r.nama + (r.wilayah ? ', ' + r.wilayah : '') + ', anggota PERPAKSINAS: wilayah, ketua, dan kontak.');
           box.textContent = '';
 
           var head = el('div', 'fd-head');
-          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path ? r.logo_path + '?v=2' : 'assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
+          var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path ? '/' + r.logo_path + '?v=2' : '/assets/logo-icon-256.webp'; lg.alt = 'Logo ' + r.nama; logo.appendChild(lg); head.appendChild(logo);
           var info = el('div');
           info.appendChild(el('div', 'tag', LABEL[r.kategori] || r.kategori));
           info.appendChild(el('h1', '', r.nama));

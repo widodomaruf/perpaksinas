@@ -91,7 +91,7 @@
     if (opsi.tampilForum && ev.forums) {
       var f = el('p', 'ev-forum');
       var fa = el('a', '', ev.forums.nama);
-      fa.href = '/forum-detail?slug=' + encodeURIComponent(ev.forums.slug);
+      fa.href = '/forum-detail/' + encodeURIComponent(ev.forums.slug);
       f.appendChild(fa);
       kartu.appendChild(f);
     }
@@ -252,7 +252,7 @@
         daftar.forEach(function (ev) {
           var st = statusEvent(ev, now);
           var item = el(ev.forums && ev.forums.slug ? 'a' : 'div', 'kal-item');
-          if (ev.forums && ev.forums.slug) item.href = '/forum-detail?slug=' + encodeURIComponent(ev.forums.slug);
+          if (ev.forums && ev.forums.slug) item.href = '/forum-detail/' + encodeURIComponent(ev.forums.slug);
           item.appendChild(el('span', 'kal-tgl', fmtJam.format(new Date(ev.tanggal_mulai)) + ' WIB'));
           item.appendChild(el('strong', '', ev.judul));
           if (ev.forums) item.appendChild(el('span', 'kal-forum', ev.forums.nama));
