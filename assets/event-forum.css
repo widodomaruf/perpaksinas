@@ -195,10 +195,18 @@
   max-width: 520px;
   max-height: 90vh;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.ev-dialog .ev-desk {
+  line-height: 1.6;
+  margin: 0;
+  color: #333;
+  overflow-wrap: anywhere;
 }
 
 .ev-dialog .ev-poster {

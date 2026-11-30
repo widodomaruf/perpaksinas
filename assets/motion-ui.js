@@ -10,6 +10,7 @@
   // 1. Scroll halus dengan Lenis, disinkronkan ke ticker GSAP.
   if (!reduce && window.Lenis && hasGsap) {
     var lenis = new Lenis({ duration: 1.1, smoothWheel: true, anchors: true });
+    window.perpLenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);

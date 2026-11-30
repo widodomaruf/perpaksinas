@@ -341,7 +341,7 @@
         <h2>Berita PERPAKSINAS dan forum penyuluh</h2>
         <p class="sub">Kabar terbaru PERPAKSINAS dan forum penyuluh antikorupsi: kegiatan, pengukuhan, dan peresmian. Klik kartu untuk membaca ringkasan dan sumber asli.</p>
         <div class="news-slider">
-          <div class="news-list" id="news-list"><div class="meta">Memuat berita...</div></div>
+          <div class="news-list" id="news-list"><div class="meta js-ph">Memuat berita...</div><noscript><style>.js-ph{display:none}</style><div class="meta">Daftar berita membutuhkan JavaScript.</div></noscript></div>
           <div class="news-nav">
             <button type="button" id="news-prev" aria-label="Berita sebelumnya">&larr; Sebelumnya</button>
             <button type="button" id="news-next" aria-label="Berita berikutnya">Berikutnya &rarr;</button>
@@ -489,7 +489,7 @@
           rows.forEach(function (b) {
             var link = document.createElement('a');
             link.className = 'news-item';
-            link.href = 'berita.html?slug=' + encodeURIComponent(b.slug);
+            link.href = '/berita/' + encodeURIComponent(b.slug);
             var card = document.createElement('article');
             card.className = 'news-card';
             if (b.gambar_url) {

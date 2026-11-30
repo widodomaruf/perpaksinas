@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Profil forum | PERPAKSINAS</title>
+  <meta name="description" content="Profil forum PAKSI atau API anggota PERPAKSINAS: wilayah, ketua, dan kontak.">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <style>
@@ -260,8 +261,8 @@
     .news-dots { display: flex; gap: 6px; }
     .news-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9d3e3; cursor: pointer; }
     .news-dots button[aria-current="true"] { background: var(--navy); }
-    .detail img { width: 100%; max-width: 760px; height: auto; border-radius: 10px; margin: 14px 0; }
-    .detail .body { max-width: 760px; line-height: 1.7; }
+    .detail img { width: 100%; max-width: none; height: auto; border-radius: 10px; margin: 14px 0; }
+    .detail .body { max-width: none; line-height: 1.7; }
     .back { display: inline-block; margin-top: 18px; color: var(--navy); }
   
     /* ---- efek kaca dan animasi ---- */
@@ -362,7 +363,7 @@
   <main class="wrap pad-main">
     <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M21 19c0-2-1.5-3.5-4-3.5"/></svg>Forum</p>
     <a class="back" href="forum.html">← Semua forum</a>
-    <div id="detail"><div class="meta">Memuat forum...</div></div>
+    <div id="detail"><div class="meta js-ph">Memuat forum...</div><noscript><style>.js-ph{display:none}</style><div class="meta">Profil forum membutuhkan JavaScript.</div></noscript></div>
   </main>
 
 <footer class="site">

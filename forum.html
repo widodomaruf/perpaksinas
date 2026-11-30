@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Forum PAKSI dan API | PERPAKSINAS</title>
+  <meta name="description" content="Daftar forum PAKSI dan API penyuluh antikorupsi per provinsi, kabupaten/kota, kementerian/lembaga, dan asosiasi.">
   <link rel="stylesheet" href="assets/fonts.css">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
   <style>
@@ -263,8 +264,8 @@
     .news-dots { display: flex; gap: 6px; }
     .news-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9d3e3; cursor: pointer; }
     .news-dots button[aria-current="true"] { background: var(--navy); }
-    .detail img { width: 100%; max-width: 760px; height: auto; border-radius: 10px; margin: 14px 0; }
-    .detail .body { max-width: 760px; line-height: 1.7; }
+    .detail img { width: 100%; max-width: none; height: auto; border-radius: 10px; margin: 14px 0; }
+    .detail .body { max-width: none; line-height: 1.7; }
     .back { display: inline-block; margin-top: 18px; color: var(--navy); }
   
     /* ---- efek kaca dan animasi ---- */
@@ -368,7 +369,7 @@
       <button type="button" data-f="komunitas" aria-pressed="false">Komunitas</button>
     </nav>
     <div class="forum-cari"><input type="search" id="forum-cari" placeholder="Cari nama forum atau wilayah..." aria-label="Cari forum" autocomplete="off"></div>
-    <div id="forum-grid" class="grid forum-grid-list"><div class="meta">Memuat forum...</div></div>
+    <div id="forum-grid" class="grid forum-grid-list"><div class="meta js-ph">Memuat forum...</div><noscript><style>.js-ph{display:none}</style><div class="meta">Daftar forum membutuhkan JavaScript.</div></noscript></div>
   </main>
 
 <footer class="site">

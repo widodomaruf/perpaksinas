@@ -128,19 +128,26 @@
     dialog.appendChild(el('h3', '', ev.judul));
     if (ev.forums) dialog.appendChild(el('p', 'ev-forum', ev.forums.nama));
     if (ev.lokasi) dialog.appendChild(el('p', 'ev-lokasi', ev.lokasi));
-    if (ev.deskripsi) dialog.appendChild(el('p', 'ev-desk', ev.deskripsi));
+    if (ev.deskripsi) {
+      ev.deskripsi.split(/\n\s*\n/).forEach(function (para) {
+        if (para.trim()) dialog.appendChild(el('p', 'ev-desk', para.trim()));
+      });
+    }
     if (isHttps(ev.tautan)) {
       var t = el('a', 'ev-link-btn', 'Buka tautan event');
       t.href = ev.tautan; t.target = '_blank'; t.rel = 'noopener noreferrer';
       dialog.appendChild(t);
     }
+    lapis.setAttribute('data-lenis-prevent', '');
     lapis.appendChild(dialog);
     document.body.appendChild(lapis);
     document.body.style.overflow = 'hidden';
+    if (window.perpLenis) window.perpLenis.stop();
     var tutupPopup = function () {
       document.removeEventListener('keydown', onKey);
       lapis.remove();
       document.body.style.overflow = '';
+      if (window.perpLenis) window.perpLenis.start();
       if (pemicu && pemicu.focus) pemicu.focus();
     };
     var onKey = function (e) { if (e.key === 'Escape') tutupPopup(); };

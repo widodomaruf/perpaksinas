@@ -7,3 +7,8 @@
 .ico.ico-sm { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
 .mt-24 { margin-top: 24px; }
 .link-navy { color: var(--navy); font-weight: 700; }
+
+
+/* Header sticky menutupi target anchor: beri jarak scroll */
+html { scroll-padding-top: 84px; }
+[id] { scroll-margin-top: 84px; }

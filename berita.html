@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PERPAKSINAS – Perkumpulan Penyuluh Antikorupsi Nasional</title>
-  <link rel="stylesheet" href="assets/fonts.css">
-  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <meta name="description" content="Berita PERPAKSINAS, TAPAKSIAPI, dan forum PAKSI/API penyuluh antikorupsi, lengkap dengan tautan ke sumber asli.">
+  <link rel="stylesheet" href="/assets/fonts.css">
+  <link rel="stylesheet" href="/assets/vendor/lenis.css">
   <style>
     :root {
       --navy: #002060;
@@ -271,8 +272,8 @@
     .news-dots { display: flex; gap: 6px; }
     .news-dots button { width: 9px; height: 9px; border-radius: 50%; border: 0; padding: 0; background: #c9d3e3; cursor: pointer; }
     .news-dots button[aria-current="true"] { background: var(--navy); }
-    .detail img { width: 100%; max-width: 760px; height: auto; border-radius: 10px; margin: 14px 0; }
-    .detail .body { max-width: 760px; line-height: 1.7; }
+    .detail img { width: 100%; max-width: none; height: auto; border-radius: 10px; margin: 14px 0; }
+    .detail .body { max-width: none; line-height: 1.7; }
     .back { display: inline-block; margin-top: 18px; color: var(--navy); }
   
     /* ---- efek kaca dan animasi ---- */
@@ -319,23 +320,23 @@
     .tl-h-item .tl-year { font-size: 22px; font-weight: 800; color: var(--navy); }
     .tl-h-item .tl-text { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
   </style>
-  <link rel="stylesheet" href="assets/site-utils.css">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+  <link rel="stylesheet" href="/assets/site-utils.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
 </head>
 <body>
 
 <header class="site">
     <div class="wrap">
-      <a href="index.html#beranda"><img src="assets/logo-perpaksinas-300.webp" alt="PERPAKSINAS"></a>
+      <a href="/#beranda"><img src="/assets/logo-perpaksinas-300.webp" alt="PERPAKSINAS"></a>
       <nav class="main" id="nav-main">
-        <a href="index.html#tentang">Tentang</a>
-        <a href="berita.html">Berita</a>
-        <a href="index.html#kegiatan">Kegiatan</a>
-        <a href="forum.html">Forum</a>
-        <a href="index.html#layanan">Layanan</a>
+        <a href="/#tentang">Tentang</a>
+        <a href="/berita">Berita</a>
+        <a href="/#kegiatan">Kegiatan</a>
+        <a href="/forum.html">Forum</a>
+        <a href="/#layanan">Layanan</a>
       </nav>
       <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-main"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
@@ -345,29 +346,29 @@
     <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M10 6h8M10 10h8M10 14h4"/></svg>Berita</p>
     <h1 id="page-title">Berita PERPAKSINAS dan forum</h1>
     <nav class="kat-tabs" aria-label="Kategori berita">
-      <a href="berita.html?kat=perpaksinas">Perpaksinas</a>
-      <a href="berita.html?kat=tapaksiapi">TAPAKSIAPI</a>
-      <a href="berita.html?kat=forum">Forum</a>
+      <a href="/berita?kat=perpaksinas">Perpaksinas</a>
+      <a href="/berita?kat=tapaksiapi">TAPAKSIAPI</a>
+      <a href="/berita?kat=forum">Forum</a>
     </nav>
     <div id="timeline"></div>
-    <div id="content"><div class="meta">Memuat berita...</div></div>
+    <div id="content"><div class="meta js-ph">Memuat berita...</div><noscript><style>.js-ph{display:none}</style><div class="meta">Daftar berita membutuhkan JavaScript. Buka <a href="/berita">halaman berita</a> dengan JavaScript aktif.</div></noscript></div>
   </main>
 
 <footer class="site">
     <div class="wrap">
       <div class="cols">
         <div>
-          <img class="logo" src="assets/logo-perpaksinas-300.webp" alt="Logo PERPAKSINAS">
+          <img class="logo" src="/assets/logo-perpaksinas-300.webp" alt="Logo PERPAKSINAS">
           <p>Perkumpulan Penyuluh Antikorupsi Nasional. Wadah independen bagi penyuluh integritas tersertifikasi LSP KPK di seluruh Indonesia.</p>
         </div>
         <div>
           <h4>Navigasi Halaman</h4>
           <ul>
-            <li><a href="index.html#tentang">Tentang</a></li>
-            <li><a href="aturan-organisasi.html">Anggaran Dasar</a></li>
-            <li><a href="berita.html">Berita</a></li>
-            <li><a href="forum.html">Forum</a></li>
-            <li><a href="index.html#layanan">Layanan</a></li>
+            <li><a href="/#tentang">Tentang</a></li>
+            <li><a href="/aturan-organisasi.html">Anggaran Dasar</a></li>
+            <li><a href="/berita">Berita</a></li>
+            <li><a href="/forum.html">Forum</a></li>
+            <li><a href="/#layanan">Layanan</a></li>
           </ul>
         </div>
         <div>
@@ -391,7 +392,10 @@
       var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
       var content = document.getElementById('content');
       var title = document.getElementById('page-title');
-      var slug = new URLSearchParams(location.search).get('slug');
+      var slugPath = (location.pathname.match(/^\/berita\/([^\/]+)\/?$/) || [])[1];
+      var slugLama = new URLSearchParams(location.search).get('slug');
+      if (slugLama) { location.replace('/berita/' + encodeURIComponent(slugLama)); return; }
+      var slug = slugPath ? decodeURIComponent(slugPath) : null;
       var select = 'judul,slug,ringkasan,isi,published_at,sumber_nama,sumber_url,gambar_url,forums(nama)';
       var KATS = ['perpaksinas', 'tapaksiapi', 'forum'];
       var kat = new URLSearchParams(location.search).get('kat');
@@ -446,7 +450,7 @@
       } else {
         title.textContent = TITLES[kat];
         document.querySelectorAll('.kat-tabs a').forEach(function (a) {
-          if (a.getAttribute('href') === 'berita.html?kat=' + kat) a.setAttribute('aria-current', 'page');
+          if (a.getAttribute('href') === '/berita?kat=' + kat) a.setAttribute('aria-current', 'page');
         });
         renderTimeline(kat);
       }
@@ -467,7 +471,7 @@
             });
             var srcLink = sourceLine(b); if (srcLink) box.appendChild(srcLink);
             box.appendChild(el('a', 'back', '← Semua berita'));
-            box.lastChild.href = 'berita.html';
+            box.lastChild.href = '/berita';
             content.appendChild(box);
             return;
           }
@@ -475,7 +479,7 @@
           var slider = el('div', 'news-slider');
           var list = el('div', 'news-list');
           rows.forEach(function (b) {
-            var a = el('a', 'news-item'); a.href = 'berita.html?slug=' + encodeURIComponent(b.slug);
+            var a = el('a', 'news-item'); a.href = '/berita/' + encodeURIComponent(b.slug);
             var card = el('article', 'news-card');
             if (b.gambar_url) { var img = el('img'); img.src = b.gambar_url; img.alt = ''; img.loading = 'lazy'; card.appendChild(img); }
             card.appendChild(el('div', 'meta', [b.forums && b.forums.nama, fmt(b.published_at)].filter(Boolean).join(' · ')));
@@ -554,7 +558,7 @@
       });
     })();
   </script>
-  <script src="assets/vendor/motion.js"></script>
-  <script src="assets/motion-ui.js"></script>
+  <script src="/assets/vendor/motion.js"></script>
+  <script src="/assets/motion-ui.js"></script>
 </body>
 </html>
