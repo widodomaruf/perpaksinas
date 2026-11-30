@@ -253,7 +253,7 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
-  max-width: 600px;
+  width: 100%;
 }
 
 .kal-judul {
@@ -276,8 +276,8 @@
 .kal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
-  max-width: 600px;
+  gap: 8px;
+  width: 100%;
 }
 
 .kal-wd {

@@ -128,7 +128,7 @@
     .about-card p { margin: 0; color: var(--muted); font-size: 15px; }
 
     /* Tugas (details) */
-    .duty { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: 12px; max-width: 760px; }
+    .duty { border: 1px solid var(--line); border-radius: 12px; background: #fff; margin-bottom: 12px; }
     .duty summary {
       cursor: pointer; padding: 16px 20px; font-weight: 700; color: var(--navy);
       list-style: none; display: flex; justify-content: space-between; align-items: center;
@@ -177,6 +177,8 @@
     .person .pos { font-size: 12px; color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
     .person .nm { font-weight: 700; margin: 4px 0 0; }
     .sub-head { font-size: 16px; color: var(--navy); margin: 36px 0 12px; }
+    .ketua-blok { margin-bottom: 20px; }
+    .person.ketua-card { background: var(--soft); border-color: var(--navy); }
 
     .note {
       font-size: 14px; color: var(--muted); background: var(--soft);
@@ -388,6 +390,7 @@
         <a href="berita.html">Berita</a>
         <a href="#kegiatan">Kegiatan</a>
         <a href="forum.html">Forum</a>
+        <a href="#anggota">Direktori</a>
         <a href="#layanan">Layanan</a>
       </nav>
       <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-main"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -532,17 +535,49 @@
           </div>
         </div>
 
-        <h3 class="sub-head"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z"/></svg>Ketua dan Sekretariat</h3>
+                <h3 class="sub-head"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.4l6-.9z"/></svg>Ketua, bidang, dan sekretariat</h3>
+        <div class="ketua-blok">
         <div class="pengurus-grid">
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 1 · Organisasi; Advokasi &amp; Hukum</div><div class="nm">Master Rusham Haeruddin Haruna</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 2 · Kerja sama &amp; Humas; Teknologi &amp; Informasi</div><div class="nm">Master Zainul Ulum</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 3 · Umum &amp; SDM</div><div class="nm">Master Kusuma Santi Wahyuningsih</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 4 · Pembinaan &amp; Litbang</div><div class="nm">Master Bobby Hartadhy Toeweh</div></div>
+          <div class="person ketua-card"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 1 · Organisasi; Advokasi &amp; Hukum</div><div class="nm">Master Rusham Haeruddin Haruna</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Organisasi</div><div class="nm">Master Sayekti Suindyah D.</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Organisasi</div><div class="nm">Master M. Mujiburrokhman</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Advokasi &amp; Hukum</div><div class="nm">Master Bobson Samsir Simbolon</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Advokasi &amp; Hukum</div><div class="nm">Master Aista Wisnu Putra</div></div>
+        </div>
+        </div>
+        <div class="ketua-blok">
+        <div class="pengurus-grid">
+          <div class="person ketua-card"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 2 · Kerja sama &amp; Humas; Teknologi &amp; Informasi</div><div class="nm">Master Zainul Ulum</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Kerjasama &amp; Humas</div><div class="nm">Master Ainun Mardhiah</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Kerjasama &amp; Humas</div><div class="nm">Master Agung Wiro Sutha</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Teknologi &amp; Informasi</div><div class="nm">Master M. Widodo Ma'ruf</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Teknologi &amp; Informasi</div><div class="nm">Master Muflih Fathoniawan</div></div>
+        </div>
+        </div>
+        <div class="ketua-blok">
+        <div class="pengurus-grid">
+          <div class="person ketua-card"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 3 · Umum &amp; SDM</div><div class="nm">Master Kusuma Santi Wahyuningsih</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Umum &amp; SDM</div><div class="nm">Master Aris Supriyanto</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Umum &amp; SDM</div><div class="nm">Master Kasad</div></div>
+        </div>
+        </div>
+        <div class="ketua-blok">
+        <div class="pengurus-grid">
+          <div class="person ketua-card"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Ketua 4 · Pembinaan &amp; Litbang</div><div class="nm">Master Bobby Hartadhy Toeweh</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Pembinaan &amp; Litbang</div><div class="nm">Master Johana Lanjar Wibowo</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Pembinaan &amp; Litbang</div><div class="nm">Master Hadi Laksono</div></div>
+        </div>
+        </div>
+        <h3 class="sub-head"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Sekretariat dan Bendahara</h3>
+        <div class="ketua-blok"><div class="pengurus-grid">
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Sekretaris Umum</div><div class="nm">Master Engki Rendra</div></div>
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Wakil Sekretaris Umum</div><div class="nm">Master Heni Dwi Untari</div></div>
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bendahara 1</div><div class="nm">Master Eduar</div></div>
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bendahara 2</div><div class="nm">Master Oktavia Ester Pangaribuan</div></div>
-        </div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Intan Hestika Dhesi Ariani</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Nurokhmah</div></div>
+          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Ari Sutantyati</div></div>
+        </div></div>
 
         <h3 class="sub-head"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>Dewan Pembina</h3>
         <div class="pengurus-grid">
@@ -561,24 +596,6 @@
           <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="nm">Master Daisy Novira</div></div>
         </div>
 
-        <h3 class="sub-head"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Bidang dan anggota</h3>
-        <div class="pengurus-grid">
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Organisasi</div><div class="nm">Master Sayekti Suindyah D.</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Organisasi</div><div class="nm">Master M. Mujiburrokhman</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Advokasi dan Hukum</div><div class="nm">Master Bobson Samsir Simbolon</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Advokasi dan Hukum</div><div class="nm">Master Aista Wisnu Putra</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Kerjasama &amp; Humas</div><div class="nm">Master Ainun Mardhiah</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Kerjasama &amp; Humas</div><div class="nm">Master Agung Wiro Sutha</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Teknologi &amp; Informasi</div><div class="nm">Master M. Widodo Ma'ruf</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Teknologi &amp; Informasi</div><div class="nm">Master Muflih Fathoniawan</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Umum &amp; SDM</div><div class="nm">Master Aris Supriyanto</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Umum &amp; SDM</div><div class="nm">Master Kasad</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Pembinaan &amp; Litbang</div><div class="nm">Master Johana Lanjar Wibowo</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bidang Pembinaan &amp; Litbang</div><div class="nm">Master Hadi Laksono</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Intan Hestika Dhesi Ariani</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Nurokhmah</div></div>
-          <div class="person"><span class="p-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><div class="pos">Bagian Administrasi, Keuangan &amp; Sarana Prasarana</div><div class="nm">Master Ari Sutantyati</div></div>
-        </div>
         <p class="note">Pengelola situs ini: Tim Teknologi &amp; Informasi (Bidang Teknologi &amp; Informasi PERPAKSINAS).</p>
       </div>
     </div>
@@ -749,7 +766,7 @@
     </section>
 
     <!-- ANGGOTA -->
-    <section class="block alt" id="anggota" hidden>
+    <section class="block alt" id="anggota">
       <div class="wrap">
         <p class="kicker"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3M15 13h3M6 16c.5-1.5 1.8-2 3-2s2.5.5 3 2"/></svg>Anggota</p>
         <h2>Direktori penyuluh</h2>
@@ -779,6 +796,7 @@
             <li><a href="berita.html">Berita</a></li>
             <li><a href="#kegiatan">Kegiatan</a></li>
             <li><a href="forum.html">Forum</a></li>
+            <li><a href="#anggota">Direktori</a></li>
             <li><a href="#layanan">Layanan</a></li>
           </ul>
         </div>
