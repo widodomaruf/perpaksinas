@@ -1,6 +1,17 @@
     (function () {
       var SUPABASE_URL = 'https://scxflkmpaxnxnuqfvxtg.supabase.co';
       var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
+var SITE = 'https://perpaksinas.web.id';
+      function setMeta(name, val) {
+        var m = document.querySelector('meta[name="' + name + '"]');
+        if (!m) { m = document.createElement('meta'); m.name = name; document.head.appendChild(m); }
+        m.content = val;
+      }
+      function setCanonical(url) {
+        var c = document.querySelector('link[rel="canonical"]');
+        if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+        c.href = url;
+      }
       var content = document.getElementById('content');
       var title = document.getElementById('page-title');
       var slugPath = (location.pathname.match(/^\/berita\/([^\/]+)\/?$/) || [])[1];
@@ -60,6 +71,8 @@
         document.getElementById('timeline').hidden = true;
       } else {
         title.textContent = TITLES[kat];
+        document.title = TITLES[kat] + ' | PERPAKSINAS';
+        setCanonical(SITE + '/berita' + (new URLSearchParams(location.search).get('kat') ? '?kat=' + kat : ''));
         document.querySelectorAll('.kat-tabs a').forEach(function (a) {
           if (a.getAttribute('href') === '/berita?kat=' + kat) a.setAttribute('aria-current', 'page');
         });
@@ -73,6 +86,8 @@
             var b = rows[0];
             if (!b) { content.appendChild(el('div', 'meta', 'Berita tidak ditemukan.')); return; }
             document.title = b.judul + ' | PERPAKSINAS';
+            setCanonical(SITE + '/berita/' + encodeURIComponent(b.slug));
+            setMeta('description', (b.ringkasan || (b.isi || '').replace(/\s+/g, ' ')).slice(0, 155));
             title.textContent = b.judul;
             var box = el('article', 'detail');
             box.appendChild(el('div', 'meta', [b.forums && b.forums.nama, fmt(b.published_at)].filter(Boolean).join(' · ')));

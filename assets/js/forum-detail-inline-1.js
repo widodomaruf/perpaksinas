@@ -1,6 +1,17 @@
     (function () {
       var SUPABASE_URL = 'https://scxflkmpaxnxnuqfvxtg.supabase.co';
       var SUPABASE_KEY = 'sb_publishable_T8AE_ybRKa4yUvY7ioEwqQ_hsK1wR4A';
+var SITE = 'https://perpaksinas.web.id';
+      function setMeta(name, val) {
+        var m = document.querySelector('meta[name="' + name + '"]');
+        if (!m) { m = document.createElement('meta'); m.name = name; document.head.appendChild(m); }
+        m.content = val;
+      }
+      function setCanonical(url) {
+        var c = document.querySelector('link[rel="canonical"]');
+        if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); }
+        c.href = url;
+      }
       var box = document.getElementById('detail');
       var LABEL = { provinsi: 'Forum provinsi', kl: 'Kementerian, lembaga & BUMN', komunitas: 'Komunitas', lainnya: 'Lainnya', kabupaten_kota: 'Kabupaten/Kota', profesi: 'Profesi', bumn: 'BUMN' };
       var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
@@ -26,6 +37,8 @@
           if (!rows.length) { notFound(); return; }
           var r = rows[0];
           document.title = r.nama + ' | PERPAKSINAS';
+          setCanonical(SITE + '/forum-detail?slug=' + encodeURIComponent(r.slug));
+          setMeta('description', 'Profil ' + r.nama + (r.wilayah ? ', ' + r.wilayah : '') + ', anggota PERPAKSINAS: wilayah, ketua, dan kontak.');
           box.textContent = '';
 
           var head = el('div', 'fd-head');

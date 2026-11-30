@@ -99,7 +99,7 @@
           var logo = el('div', 'forum-logo'); var lg = el('img'); lg.src = r.logo_path ? r.logo_path + '?v=2' : 'assets/logo-icon-128.webp'; lg.alt = 'Logo ' + r.nama; lg.loading = 'lazy'; logo.appendChild(lg); card.appendChild(logo);
           card.appendChild(el('div', 'tag', LABEL[r.kategori] || r.kategori));
           var h = el('h4');
-          var link = el('a', 'stretch', r.nama); link.href = 'forum-detail.html?slug=' + encodeURIComponent(r.slug);
+          var link = el('a', 'stretch', r.nama); link.href = '/forum-detail?slug=' + encodeURIComponent(r.slug);
           h.appendChild(link); card.appendChild(h);
           if (r.nama_lengkap) card.appendChild(el('p', '', r.nama_lengkap));
           if (r.wilayah) card.appendChild(el('p', '', r.wilayah));
