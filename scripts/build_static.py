@@ -23,7 +23,7 @@ LABEL = {'provinsi': 'Forum provinsi', 'kl': 'Kementerian, lembaga & BUMN', 'kom
          'lainnya': 'Lainnya', 'kabupaten_kota': 'Kabupaten/Kota', 'profesi': 'Profesi', 'bumn': 'BUMN'}
 BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus',
          'September', 'Oktober', 'November', 'Desember']
-STATIC_PAGES = ['/', '/berita', '/berita?kat=perpaksinas', '/berita?kat=tapaksiapi',
+STATIC_PAGES = ['/jadwal-tapaksiapi', '/', '/berita', '/berita?kat=perpaksinas', '/berita?kat=tapaksiapi',
                 '/berita?kat=forum', '/forum', '/aturan-organisasi']
 
 
