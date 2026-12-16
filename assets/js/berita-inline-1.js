@@ -37,7 +37,8 @@ var SITE = 'https://perpaksinas.web.id';
           { y: '2022', s: 'Digelar di Jakarta dengan lebih dari 200 Paksi dan API.' },
           { y: '2023', s: 'Digelar di Jakarta, diikuti 120 Paksi dan API.' },
           { y: '2024', s: 'Sekitar 400 peserta dan tujuh kelas penguatan, termasuk kelas AI.' },
-          { y: '2025', s: 'KPK memberi penghargaan Forum Paksi dan API Berdaya di Yogyakarta.' }
+          { y: '2025', s: 'KPK memberi penghargaan Forum Paksi dan API Berdaya di Yogyakarta.' },
+          { y: '2026', s: 'Digelar 7–8 Desember di Gedung Juang KPK. Peluncuran Aksiku 2.0 dan E-Learning PADI 2.0.' }
         ]
       };
       var renderTimeline = function (k) {
