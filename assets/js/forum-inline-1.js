@@ -4,11 +4,11 @@
       var grid = document.getElementById('forum-grid');
       var summary = document.getElementById('summary');
       var filters = document.querySelectorAll('.kat-filter button');
-      var LABEL = { provinsi: 'Forum provinsi', kl: 'Kementerian, lembaga & BUMN', komunitas: 'Komunitas', lainnya: 'Lainnya', kabupaten_kota: 'Kabupaten/Kota', profesi: 'Profesi', bumn: 'BUMN' };
-      var url = SUPABASE_URL + '/rest/v1/forums?select=slug,nama,nama_lengkap,wilayah,kategori,email,instagram,logo_path&kategori=neq.perpaksinas&order=nama.asc';
+      var LABEL = { perpaksinas: 'Organisasi nasional', provinsi: 'Forum provinsi', kl: 'Kementerian, lembaga & BUMN', komunitas: 'Komunitas', lainnya: 'Lainnya', kabupaten_kota: 'Kabupaten/Kota', profesi: 'Profesi', bumn: 'BUMN' };
+      var url = SUPABASE_URL + '/rest/v1/forums?select=slug,nama,nama_lengkap,wilayah,kategori,email,instagram,logo_path&order=nama.asc';
       var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
       var rows = [];
-      var KAT_ORDER = { provinsi: 0, kl: 1, komunitas: 2, lainnya: 3 };
+      var KAT_ORDER = { perpaksinas: -1, provinsi: 0, kl: 1, komunitas: 2, lainnya: 3 };
       var PROV_ORDER = ['Aceh', 'Sumatera Utara', 'Sumatera Barat', 'Riau', 'Jambi', 'Sumatera Selatan', 'Bengkulu', 'Lampung', 'Bangka Belitung', 'Kepulauan Riau', 'DKI Jakarta', 'Jawa Barat', 'Jawa Tengah', 'DI Yogyakarta', 'Jawa Timur', 'Banten', 'Bali', 'Nusa Tenggara Barat', 'Nusa Tenggara Timur', 'Kalimantan Barat', 'Kalimantan Tengah', 'Kalimantan Selatan', 'Kalimantan Timur', 'Kalimantan Utara', 'Sulawesi Utara', 'Sulawesi Tengah', 'Sulawesi Selatan', 'Sulawesi Tenggara', 'Gorontalo', 'Sulawesi Barat', 'Maluku', 'Maluku Utara', 'Papua Barat', 'Papua Barat Daya', 'Papua', 'Papua Tengah', 'Papua Pegunungan', 'Papua Selatan'];
       var compareForum = function (a, b) {
         var ka = KAT_ORDER[a.kategori], kb = KAT_ORDER[b.kategori];
